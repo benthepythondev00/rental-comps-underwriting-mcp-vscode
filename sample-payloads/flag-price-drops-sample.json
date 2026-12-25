@@ -1,0 +1,33 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "flag_price_drops",
+    "arguments": {
+      "listings": [
+        {
+          "address": "1420 Barton Springs Rd #204",
+          "previous_price_usd": 345000,
+          "current_price_usd": 320000
+        },
+        {
+          "address": "812 Glenwood Ave #3B",
+          "previous_price_usd": 315000,
+          "current_price_usd": 310000
+        },
+        {
+          "address": "410 Peachtree St NE #908",
+          "previous_price_usd": 420000,
+          "current_price_usd": 382000
+        },
+        {
+          "address": "225 W 4th St #5A",
+          "previous_price_usd": 290000,
+          "current_price_usd": 295000
+        }
+      ],
+      "min_drop_pct": 3.0
+    }
+  }
+}

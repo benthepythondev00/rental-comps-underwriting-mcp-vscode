@@ -1,0 +1,33 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "normalize_rental_comps",
+    "arguments": {
+      "listings": [
+        {
+          "address": "1420 Barton Springs Rd #204",
+          "district": "South Austin",
+          "price_usd": 320000,
+          "monthly_rent_usd": 2450,
+          "sqft": 980
+        },
+        {
+          "address": "812 Glenwood Ave #3B",
+          "district": "Downtown Raleigh",
+          "price_usd": 310000,
+          "monthly_rent_usd": 2290,
+          "sqft": 1050
+        },
+        {
+          "address": "1420  Barton Springs Rd #204",
+          "district": "South Austin",
+          "price_usd": 320000,
+          "monthly_rent_usd": 2450,
+          "sqft": 980
+        }
+      ]
+    }
+  }
+}

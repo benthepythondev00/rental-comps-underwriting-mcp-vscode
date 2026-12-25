@@ -1,0 +1,31 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "compute_district_yield",
+    "arguments": {
+      "listings": [
+        {
+          "address": "1420 Barton Springs Rd #204",
+          "district": "South Austin",
+          "price_usd": 320000,
+          "monthly_rent_usd": 2450
+        },
+        {
+          "address": "1905 S Congress Ave #112",
+          "district": "South Austin",
+          "price_usd": 360000,
+          "monthly_rent_usd": 2650
+        },
+        {
+          "address": "812 Glenwood Ave #3B",
+          "district": "Downtown Raleigh",
+          "price_usd": 310000,
+          "monthly_rent_usd": 2290
+        }
+      ],
+      "expense_ratio_pct": 30
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "rental-comps-underwriting-mcp",
+  "displayName": "Multi-Portal Rental Comps & Yield MCP",
+  "description": "Zero-config MCP server for VS Code and GitHub Copilot: normalize multi-portal rental comps, compute district gross yield and net cap rate, and flag listing price drops locally.",
+  "version": "0.1.0",
+  "publisher": "getfeedrail",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://getfeedrail.com/store/packs/rental-comps-underwriting-mcp-pack",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benthepythondev00/rental-comps-underwriting-mcp-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/benthepythondev00/rental-comps-underwriting-mcp-vscode/issues"
+  },
+  "qna": "https://github.com/benthepythondev00/rental-comps-underwriting-mcp-vscode/issues",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "copilot",
+    "real-estate",
+    "proptech",
+    "rental-comps",
+    "rental-yield",
+    "cap-rate",
+    "underwriting",
+    "price-drops"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:rentalCompsUnderwritingMcp.runSampleCheck",
+    "onCommand:rentalCompsUnderwritingMcp.openStarterPack"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "getfeedrail.rentalCompsUnderwritingMcp",
+        "label": "Multi-Portal Rental Comps & Yield MCP"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rentalCompsUnderwritingMcp.runSampleCheck",
+        "title": "Rental Comps & Yield MCP: Run Sample Underwriting Check"
+      },
+      {
+        "command": "rentalCompsUnderwritingMcp.openStarterPack",
+        "title": "Rental Comps & Yield MCP: Open Full Starter Pack & Notion Blueprint"
+      }
+    ],
+    "configuration": {
+      "title": "Multi-Portal Rental Comps & Yield MCP",
+      "properties": {
+        "rentalCompsUnderwritingMcp.defaultExpenseRatioPct": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Default operating expense ratio (%) used by compute_district_yield when expense_ratio_pct is omitted."
+        },
+        "rentalCompsUnderwritingMcp.defaultMinDropPct": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Default minimum price reduction (%) used by flag_price_drops when min_drop_pct is omitted."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "self-test": "node server/mcp-server.js --self-test",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  }
+}

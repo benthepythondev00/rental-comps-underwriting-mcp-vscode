@@ -1,0 +1,57 @@
+name: Test, Package & Publish VSIX
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      publish_marketplace:
+        description: "Publish to Visual Studio Marketplace (requires OIDC Trusted Publishing policy or VSCE_PAT secret)"
+        required: false
+        default: "true"
+        type: string
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run unit, stdio, and extension host tests
+        run: npm test
+      - name: Run MCP server self-test
+        run: npm run self-test
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce package --no-dependencies
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rental-comps-underwriting-mcp-vsix
+          path: "*.vsix"
+
+  publish-marketplace:
+    needs: test-and-package
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_marketplace == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish via OIDC Trusted Publishing or VSCE_PAT
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -n "$VSCE_PAT" ]; then
+            npx --yes @vscode/vsce publish --no-dependencies -p "$VSCE_PAT"
+          else
+            npx --yes @vscode/vsce publish --no-dependencies --oidc
+          fi
